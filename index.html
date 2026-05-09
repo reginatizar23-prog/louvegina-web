@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOUVEGINA | Day 16 Final</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,.7), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(255,255,255,.35), transparent 35%),
+    linear-gradient(135deg,#dbeafe,#bfdbfe,#93c5fd,#dbeafe);
+  color:#1e293b;
+  min-height:100vh;
+  padding:36px 18px;
+}
+.container{
+  max-width:1050px;
+  margin:auto;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:30px;
+  padding:34px;
+  box-shadow:0 20px 60px rgba(37,99,235,.08);
+}
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero img{
+  width:320px;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:22px;
+  border:4px solid rgba(255,255,255,.8);
+}
+.hero-text{flex:1;min-width:260px}
+.hero-text h1{font-size:42px;color:#1d4ed8;margin-bottom:10px}
+.subtitle{line-height:1.9;color:#475569}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{background:#eff6ff;color:#2563eb;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:bold}
+.section{
+  margin-top:24px;
+  background:rgba(248,251,255,.92);
+  border-radius:22px;
+  padding:22px;
+  border:1px solid rgba(219,234,254,.9);
+}
+.section h2{color:#1d4ed8;margin-bottom:14px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.info-card{background:white;border-radius:14px;padding:14px;line-height:1.7}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+a,button{
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  color:white;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:14px;
+  transition:.25s;
+}
+a:hover,button:hover{transform:translateY(-2px)}
+.group{margin-top:12px;background:white;border-radius:16px;overflow:hidden}
+.group button{width:100%;text-align:left;background:#eff6ff;color:#1d4ed8}
+.members{display:none;padding:16px 18px;line-height:1.8}
+input{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #dbeafe;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+ul{list-style:none}
+li{margin-top:8px;padding:11px 14px;background:white;border-radius:12px;cursor:pointer}
+li:hover{background:#eff6ff}
+#loading{display:none;color:#2563eb;font-weight:bold}
+footer{text-align:center;margin-top:28px;color:#64748b}
+.spotify{width:100%;height:152px;border:none;border-radius:18px;margin-top:8px}
+@media(max-width:760px){
+ .hero{flex-direction:column;text-align:center}
+ .hero img{width:100%;max-width:360px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <img src="louvegina.jpg" alt="LOUVEGINA">
+    <div class="hero-text">
+      <h1>LOUVEGINA ✨</h1>
+      <p class="subtitle">
+        Halo, saya <strong>Regina Zulaikha Tizar</strong>. Nama panggilan saya <strong>Egina</strong>.
+        Saya suka musik, visual aesthetic, dan sedang belajar web modern dari HTML, CSS, sampai JavaScript.
+      </p>
+      <div class="badges">
+        <span class="badge">Day 1–16</span>
+        <span class="badge">Blue Aesthetic</span>
+        <span class="badge">GitHub Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tentang Saya</h2>
+    <div class="info-grid">
+      <div class="info-card"><strong>Nama lengkap</strong><br>Regina Zulaikha Tizar</div>
+      <div class="info-card"><strong>Nama panggilan</strong><br>Egina</div>
+      <div class="info-card"><strong>Instagram</strong><br><a href="https://www.instagram.com/reginatizar_" target="_blank">@reginatizar_</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Quick Links</h2>
+    <div class="links">
+      <a href="https://www.youtube.com/" target="_blank">YouTube</a>
+      <a href="https://www.google.com/" target="_blank">Google</a>
+      <a href="https://open.spotify.com/playlist/6K7wNVAGXK2fN9Jm7bOQcV?si=IPyH_mOATeW7RVo0l95s7w&pi=DoH38cGdR8Kk_" target="_blank">Spotify Playlist</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Favorite Playlist</h2>
+    <iframe class="spotify" src="https://open.spotify.com/embed/playlist/6K7wNVAGXK2fN9Jm7bOQcV"></iframe>
+  </div>
+
+  <div class="section">
+    <h2>Favorite K-pop Groups</h2>
+
+    <div class="group">
+      <button onclick="toggleMembers('bts')">BTS</button>
+      <div class="members" id="bts">RM, J-Hope, Suga, Jin, V, Jungkook, Jimin</div>
+    </div>
+
+    <div class="group">
+      <button onclick="toggleMembers('svt')">SEVENTEEN</button>
+      <div class="members" id="svt">Woozi, Jeonghan, Joshua, DK, Seungkwan, Hoshi, Jun, The8, Dino, S.Coups, Wonwoo, Mingyu, Vernon</div>
+    </div>
+
+    <div class="group">
+      <button onclick="toggleMembers('enhypen')">ENHYPEN</button>
+      <div class="members" id="enhypen">Jungwon, Jay, Jake, Sunghoon, Sunoo, Ni-ki</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Mini App</h2>
+    <input id="namaInput" placeholder="Masukkan nama">
+    <button onclick="tampilkanNama()">Tampilkan</button>
+    <p id="hasilNama" style="margin-top:10px"></p>
+
+    <br>
+
+    <input id="hobiInput" placeholder="Tambah hobi">
+    <button onclick="tambahHobi()">Tambah</button>
+    <button onclick="hapusSemua()">Hapus Semua</button>
+    <ul id="listHobi"></ul>
+  </div>
+
+  <footer>Made with love by Louvegina 💙</footer>
+</div>
+
+<script>
+function toggleMembers(id){
+  const box=document.getElementById(id)
+  document.querySelectorAll('.members').forEach(item=>{
+    if(item!==box)item.style.display='none'
+  })
+  box.style.display=box.style.display==='block'?'none':'block'
+}
+
+const tampilkanNama=()=>{
+  const nama=document.getElementById('namaInput').value.trim()
+  if(!nama)return
+  document.getElementById('hasilNama').innerHTML=`Halo ${nama} 👋`
+}
+
+let daftarHobi=JSON.parse(localStorage.getItem('hobi'))||[]
+
+const renderHobi=()=>{
+  const list=document.getElementById('listHobi')
+  list.innerHTML=''
+  daftarHobi.forEach((item,index)=>{
+    const li=document.createElement('li')
+    li.textContent=item
+    li.onclick=()=>{
+      daftarHobi.splice(index,1)
+      localStorage.setItem('hobi',JSON.stringify(daftarHobi))
+      renderHobi()
+    }
+    list.appendChild(li)
+  })
+}
+
+const tambahHobi=()=>{
+  const input=document.getElementById('hobiInput')
+  const hobi=input.value.trim()
+  if(!hobi)return
+  daftarHobi.push(hobi)
+  localStorage.setItem('hobi',JSON.stringify(daftarHobi))
+  renderHobi()
+  input.value=''
+}
+
+const hapusSemua=()=>{
+  daftarHobi=[]
+  localStorage.removeItem('hobi')
+  renderHobi()
+}
+
+renderHobi()
+</script>
+</body>
+</html>
